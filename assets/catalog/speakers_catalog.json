@@ -1,0 +1,4105 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-11-29T05:30:00Z",
+  "sourceArtifact": {
+    "referenceApp": "Edifier Connect v8.5.5",
+    "totalProductsInReference": 349,
+    "totalBleSpeakers": 63
+  },
+  "modelNotes": {
+    "N300_M60_equivalence": "Edifier Connect v8.5.5 is the China domestic APK. 'N300' (id=363, service 48097e01) and 'N300-26版' (id=607, service 48099503) are the China domestic model names for the global Edifier M60 66W desktop monitor speaker. There is no separate 'M60' or 'M90' row in assets/products_release.json; apps should match M60 aliases against N300 and also support runtime capability discovery via 0xD8 for any unlisted 4809xxxx speaker.",
+    "dynamicDiscoveryRule": "Any Edifier BLE speaker advertising SIG Company ID 0x07E0 and exposing a GATT service matching 4809XXXX-1a48-11e9-ab14-d663bd873d93 with notify char 48090001-... and write char 48090002-... can be controlled dynamically by querying 0xD8 (capabilities), 0x61 (inputSource group), 0xD5 (EQ), 0x43 (custom EQ group), 0x66 (volume range), 0x84 (smart light), and 0x86 (prompt tone).",
+    "colorVariantsNote": "assets/products_release.json stores one primary ProductImageLink per product SKU (plus optional main/sub setup diagrams in otherImages). Official N300/M60 finishes (Silk White, Satin Black, Autumn Wood) are included with curated UI swatch colors and the verified official PNG URL."
+  },
+  "globalBleConstants": {
+    "manufacturerCompanyId": "0x07E0",
+    "serviceUuidTemplate": "4809{XXXX}-1a48-11e9-ab14-d663bd873d93",
+    "notifyReadCharacteristicUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+    "writeCharacteristicUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+    "cccdDescriptorUuid": "00002902-0000-1000-8000-00805f9b34fb"
+  },
+  "speakerSeries": [
+    {
+      "id": 33,
+      "nameZh": "S系列",
+      "nameEn": "S Series"
+    },
+    {
+      "id": 45,
+      "nameZh": "花再系列",
+      "nameEn": "Q Series"
+    },
+    {
+      "id": 121,
+      "nameZh": "M系列",
+      "nameEn": "M Series"
+    },
+    {
+      "id": 120,
+      "nameZh": "R系列",
+      "nameEn": "R Series"
+    },
+    {
+      "id": 127,
+      "nameZh": "e系列",
+      "nameEn": "e Series"
+    },
+    {
+      "id": 128,
+      "nameZh": "B系列",
+      "nameEn": "B系列"
+    },
+    {
+      "id": 129,
+      "nameZh": "N系列",
+      "nameEn": "N Series"
+    },
+    {
+      "id": 131,
+      "nameZh": "HECATE 电竞系列",
+      "nameEn": "HECATE Series"
+    }
+  ],
+  "speakers": [
+    {
+      "id": 607,
+      "productName": "N300",
+      "productModel": "N300-26版",
+      "nameEn": "N300",
+      "nameZh": "N300-26版",
+      "brand": "edifier",
+      "aliases": [
+        "M60",
+        "EDIFIER M60",
+        "EDIFIER N300",
+        "N300 (2026 Rev)"
+      ],
+      "liveHardwareVerified": true,
+      "seriesIds": [
+        22
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00009503-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x9503",
+        "serviceUuid": "48099503-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "9503",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/N300_26.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "silk_white",
+            "nameEn": "Silk White",
+            "nameZh": "丝绸白",
+            "swatchHex": "#F3F1EC",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          },
+          {
+            "id": "satin_black",
+            "nameEn": "Satin Black",
+            "nameZh": "缎面黑",
+            "swatchHex": "#232325",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          },
+          {
+            "id": "autumn_wood",
+            "nameEn": "Autumn Wood",
+            "nameZh": "知秋木",
+            "swatchHex": "#B68F66",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          }
+        ]
+      },
+      "supportedInputSources": [
+        {
+          "groupIndex": 15,
+          "value": 1,
+          "id": "bluetooth",
+          "nameEn": "Bluetooth",
+          "nameZh": "蓝牙",
+          "hiRes": true,
+          "lineHiRes": false
+        },
+        {
+          "groupIndex": 15,
+          "value": 2,
+          "id": "usb",
+          "nameEn": "USB-C Audio",
+          "nameZh": "USB 声卡",
+          "hiRes": true,
+          "lineHiRes": true
+        },
+        {
+          "groupIndex": 15,
+          "value": 3,
+          "id": "aux",
+          "nameEn": "AUX",
+          "nameZh": "AUX",
+          "hiRes": true,
+          "lineHiRes": true
+        }
+      ],
+      "eqPresets": [
+        {
+          "index": 0,
+          "id": "music",
+          "nameEn": "Music",
+          "nameZh": "音乐"
+        },
+        {
+          "index": 1,
+          "id": "monitor",
+          "nameEn": "Monitor",
+          "nameZh": "监听"
+        },
+        {
+          "index": 2,
+          "id": "game",
+          "nameEn": "Game",
+          "nameZh": "游戏"
+        },
+        {
+          "index": 3,
+          "id": "movie",
+          "nameEn": "Movie",
+          "nameZh": "电影"
+        },
+        {
+          "index": 4,
+          "id": "custom",
+          "nameEn": "Custom",
+          "nameZh": "DIY"
+        }
+      ],
+      "customEq": {
+        "supported": true,
+        "groupIndex": 2,
+        "bandCount": 6,
+        "frequenciesHz": [
+          62,
+          250,
+          1000,
+          4000,
+          8000,
+          16000
+        ],
+        "frequenciesAdjustable": false,
+        "gainMinDb": -3.0,
+        "gainMaxDb": 3.0,
+        "gainStepDb": 0.5,
+        "rawGainRange": [
+          0,
+          12
+        ],
+        "rawGainZero": 6,
+        "qAdjustable": false,
+        "bytesPerBand": 4
+      },
+      "capabilities": {
+        "source": "live_n300_d8_probe_and_apk_audit",
+        "d8PayloadHex": "0000010501010100000001010A1301000020000304300100",
+        "volumeControl": true,
+        "volumeMin": 0,
+        "volumeMax": 16,
+        "muteStrategy": "volume_zero_no_dedicated_mute_cmd",
+        "inputSourceSwitch": true,
+        "inputSourceGroupIndex": 15,
+        "eqPresetSwitch": true,
+        "eqGroupIndex": 19,
+        "customEq": true,
+        "customEqGroupIndex": 2,
+        "smartLight": true,
+        "smartLightGroupIndex": 3,
+        "smartLightType": "motion_sensor_duration_distance",
+        "smartLightHasBrightness": false,
+        "smartLightHasPowerSwitch": false,
+        "smartLightDurations": [
+          {
+            "value": 0,
+            "id": "5s",
+            "nameEn": "5s",
+            "nameZh": "5秒"
+          },
+          {
+            "value": 1,
+            "id": "10s",
+            "nameEn": "10s",
+            "nameZh": "10秒"
+          },
+          {
+            "value": 2,
+            "id": "20s",
+            "nameEn": "20s",
+            "nameZh": "20秒"
+          },
+          {
+            "value": 3,
+            "id": "always_on",
+            "nameEn": "Always On",
+            "nameZh": "常亮"
+          }
+        ],
+        "smartLightDistances": [
+          {
+            "value": 0,
+            "id": "far",
+            "nameEn": "Far",
+            "nameZh": "远"
+          },
+          {
+            "value": 1,
+            "id": "normal",
+            "nameEn": "Normal",
+            "nameZh": "适中"
+          },
+          {
+            "value": 2,
+            "id": "near",
+            "nameEn": "Near",
+            "nameZh": "近"
+          }
+        ],
+        "promptToneToggle": true,
+        "promptToneGroupIndex": 2,
+        "promptToneVolume": false,
+        "ldacHiRes": true,
+        "ldacGroupIndex": 15,
+        "ldacModes": [
+          {
+            "value": 0,
+            "id": "off",
+            "nameEn": "Off",
+            "nameZh": "关闭"
+          },
+          {
+            "value": 1,
+            "id": "48k",
+            "nameEn": "44.1 / 48 kHz",
+            "nameZh": "44.1 / 48 kHz"
+          },
+          {
+            "value": 2,
+            "id": "96k",
+            "nameEn": "96 kHz",
+            "nameZh": "96 kHz"
+          }
+        ],
+        "hiResBadge": true,
+        "audioChannelConfig": false,
+        "autoPowerOffTimer": false,
+        "noAudioAutoPowerOff": false,
+        "energySavingMode": false,
+        "powerOnVolumeMemory": false,
+        "multipoint": false,
+        "bluetoothNameEdit": true,
+        "bluetoothNameMaxBytesUtf8": 30,
+        "bluetoothDisconnectA2dp": true,
+        "bluetoothEnterPairing": false,
+        "powerOff": true,
+        "factoryReset": true,
+        "batteryPowered": false,
+        "lineHiResStaticFlag": false,
+        "audioDecodingQueryCmd": "0x68",
+        "hiResDynamicByC68": true
+      }
+    },
+    {
+      "id": 363,
+      "productName": "N300",
+      "productModel": "N300",
+      "nameEn": "N300",
+      "nameZh": "N300",
+      "brand": "edifier",
+      "aliases": [
+        "M60",
+        "EDIFIER M60",
+        "EDIFIER N300"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        22
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00007e00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x7E00",
+        "serviceUuid": "48097e01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "7E01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.5.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/N300.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "silk_white",
+            "nameEn": "Silk White",
+            "nameZh": "丝绸白",
+            "swatchHex": "#F3F1EC",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          },
+          {
+            "id": "satin_black",
+            "nameEn": "Satin Black",
+            "nameZh": "缎面黑",
+            "swatchHex": "#232325",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          },
+          {
+            "id": "autumn_wood",
+            "nameEn": "Autumn Wood",
+            "nameZh": "知秋木",
+            "swatchHex": "#B68F66",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240415/c15fd121725757c05b8f4d124b5a925c.png"
+          }
+        ]
+      },
+      "supportedInputSources": [
+        {
+          "groupIndex": 15,
+          "value": 1,
+          "id": "bluetooth",
+          "nameEn": "Bluetooth",
+          "nameZh": "蓝牙",
+          "hiRes": true,
+          "lineHiRes": false
+        },
+        {
+          "groupIndex": 15,
+          "value": 2,
+          "id": "usb",
+          "nameEn": "USB-C Audio",
+          "nameZh": "USB 声卡",
+          "hiRes": true,
+          "lineHiRes": true
+        },
+        {
+          "groupIndex": 15,
+          "value": 3,
+          "id": "aux",
+          "nameEn": "AUX",
+          "nameZh": "AUX",
+          "hiRes": true,
+          "lineHiRes": true
+        }
+      ],
+      "eqPresets": [
+        {
+          "index": 0,
+          "id": "music",
+          "nameEn": "Music",
+          "nameZh": "音乐"
+        },
+        {
+          "index": 1,
+          "id": "monitor",
+          "nameEn": "Monitor",
+          "nameZh": "监听"
+        },
+        {
+          "index": 2,
+          "id": "game",
+          "nameEn": "Game",
+          "nameZh": "游戏"
+        },
+        {
+          "index": 3,
+          "id": "movie",
+          "nameEn": "Movie",
+          "nameZh": "电影"
+        },
+        {
+          "index": 4,
+          "id": "custom",
+          "nameEn": "Custom",
+          "nameZh": "DIY"
+        }
+      ],
+      "customEq": {
+        "supported": true,
+        "groupIndex": 2,
+        "bandCount": 6,
+        "frequenciesHz": [
+          62,
+          250,
+          1000,
+          4000,
+          8000,
+          16000
+        ],
+        "frequenciesAdjustable": false,
+        "gainMinDb": -3.0,
+        "gainMaxDb": 3.0,
+        "gainStepDb": 0.5,
+        "rawGainRange": [
+          0,
+          12
+        ],
+        "rawGainZero": 6,
+        "qAdjustable": false,
+        "bytesPerBand": 4
+      },
+      "capabilities": {
+        "source": "shared_n300_platform",
+        "d8PayloadHex": null,
+        "volumeControl": true,
+        "volumeMin": 0,
+        "volumeMax": 16,
+        "muteStrategy": "volume_zero_no_dedicated_mute_cmd",
+        "inputSourceSwitch": true,
+        "inputSourceGroupIndex": 15,
+        "eqPresetSwitch": true,
+        "eqGroupIndex": 19,
+        "customEq": true,
+        "customEqGroupIndex": 2,
+        "smartLight": true,
+        "smartLightGroupIndex": 3,
+        "smartLightType": "motion_sensor_duration_distance",
+        "smartLightHasBrightness": false,
+        "smartLightHasPowerSwitch": false,
+        "smartLightDurations": [
+          {
+            "value": 0,
+            "id": "5s",
+            "nameEn": "5s",
+            "nameZh": "5秒"
+          },
+          {
+            "value": 1,
+            "id": "10s",
+            "nameEn": "10s",
+            "nameZh": "10秒"
+          },
+          {
+            "value": 2,
+            "id": "20s",
+            "nameEn": "20s",
+            "nameZh": "20秒"
+          },
+          {
+            "value": 3,
+            "id": "always_on",
+            "nameEn": "Always On",
+            "nameZh": "常亮"
+          }
+        ],
+        "smartLightDistances": [
+          {
+            "value": 0,
+            "id": "far",
+            "nameEn": "Far",
+            "nameZh": "远"
+          },
+          {
+            "value": 1,
+            "id": "normal",
+            "nameEn": "Normal",
+            "nameZh": "适中"
+          },
+          {
+            "value": 2,
+            "id": "near",
+            "nameEn": "Near",
+            "nameZh": "近"
+          }
+        ],
+        "promptToneToggle": true,
+        "promptToneGroupIndex": 2,
+        "promptToneVolume": false,
+        "ldacHiRes": true,
+        "ldacGroupIndex": 15,
+        "ldacModes": [
+          {
+            "value": 0,
+            "id": "off",
+            "nameEn": "Off",
+            "nameZh": "关闭"
+          },
+          {
+            "value": 1,
+            "id": "48k",
+            "nameEn": "44.1 / 48 kHz",
+            "nameZh": "44.1 / 48 kHz"
+          },
+          {
+            "value": 2,
+            "id": "96k",
+            "nameEn": "96 kHz",
+            "nameZh": "96 kHz"
+          }
+        ],
+        "hiResBadge": true,
+        "audioChannelConfig": false,
+        "autoPowerOffTimer": false,
+        "noAudioAutoPowerOff": false,
+        "energySavingMode": false,
+        "powerOnVolumeMemory": false,
+        "multipoint": false,
+        "bluetoothNameEdit": true,
+        "bluetoothNameMaxBytesUtf8": 30,
+        "bluetoothDisconnectA2dp": true,
+        "bluetoothEnterPairing": false,
+        "powerOff": true,
+        "factoryReset": true,
+        "batteryPowered": false,
+        "lineHiResStaticFlag": false,
+        "audioDecodingQueryCmd": "0x68",
+        "hiResDynamicByC68": true
+      }
+    },
+    {
+      "id": 611,
+      "productName": "M230 II",
+      "productModel": "M230 II",
+      "nameEn": "M230 II",
+      "nameZh": "M230 II",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        1
+      ],
+      "seriesNamesZh": [
+        "无线系列"
+      ],
+      "seriesNamesEn": [
+        "Wireless Series"
+      ],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00005703-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x5703",
+        "serviceUuid": "48095703-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "5703",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M230II.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260828/236a0161e111e898bc78b47e8c4ab504.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260828/236a0161e111e898bc78b47e8c4ab504.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 628,
+      "productName": "M230 II",
+      "productModel": "M230 II（96k）",
+      "nameEn": "M230 II",
+      "nameZh": "M230 II（96k）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "0000ac03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xAC03",
+        "serviceUuid": "4809ac03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "AC03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M230II.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260828/236a0161e111e898bc78b47e8c4ab504.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260828/236a0161e111e898bc78b47e8c4ab504.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 238,
+      "productName": "M330",
+      "productModel": "M330",
+      "nameEn": "M330",
+      "nameZh": "M330",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00009c00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x9C00",
+        "serviceUuid": "48099c01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "9C01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.6.0",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M330.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230316/da3234bf5e45e68b04e31fc427679669.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230316/da3234bf5e45e68b04e31fc427679669.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 562,
+      "productName": "M330 II",
+      "productModel": "M330 II",
+      "nameEn": "M330 II",
+      "nameZh": "M330 II",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00004403-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x4403",
+        "serviceUuid": "48094403-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "4403",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.2.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M330II.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251224/1171be8d4761611233bab855e04697f7.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251224/1171be8d4761611233bab855e04697f7.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 432,
+      "productName": "MR3BT",
+      "productModel": "MR3BT",
+      "nameEn": "MR3BT",
+      "nameZh": "MR3BT",
+      "brand": "edifier",
+      "aliases": [
+        "MR3",
+        "EDIFIER MR3"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        25
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00001201-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x1201",
+        "serviceUuid": "48091201-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "1201",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.7",
+        "manualUrl": "https://www.edifier.com/cn/instruction/MR3BT.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240801/4ac1887b98825f2ed17553d0015815a4.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "black",
+            "nameEn": "Black",
+            "nameZh": "黑色",
+            "swatchHex": "#1F1F21",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240801/4ac1887b98825f2ed17553d0015815a4.png"
+          },
+          {
+            "id": "white",
+            "nameEn": "White",
+            "nameZh": "白色",
+            "swatchHex": "#F2F0EB",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240801/4ac1887b98825f2ed17553d0015815a4.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {
+        "acousticRoomCalibration": true,
+        "calibrationType": "normal_mr3"
+      }
+    },
+    {
+      "id": 580,
+      "productName": "MR4BT",
+      "productModel": "MR4BT",
+      "nameEn": "MR4BT",
+      "nameZh": "MR4BT",
+      "brand": "edifier",
+      "aliases": [
+        "MR4",
+        "MR4BT",
+        "EDIFIER MR4BT"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        25
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00004703-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x4703",
+        "serviceUuid": "48094703-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "4703",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/MR4BT.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260226/ffb43c648dc16625ff8f1317fb313a49.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260226/ffb43c648dc16625ff8f1317fb313a49.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 600,
+      "productName": "MR4BT",
+      "productModel": "MR4BT（换功放8625）",
+      "nameEn": "MR4BT",
+      "nameZh": "MR4BT（换功放8625）",
+      "brand": "edifier",
+      "aliases": [
+        "MR4",
+        "MR4BT",
+        "EDIFIER MR4BT"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        25
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00007903-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x7903",
+        "serviceUuid": "48097903-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "7903",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/MR4BT.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260226/ffb43c648dc16625ff8f1317fb313a49.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260226/ffb43c648dc16625ff8f1317fb313a49.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 497,
+      "productName": "MR5BT",
+      "productModel": "MR5BT",
+      "nameEn": "MR5BT",
+      "nameZh": "MR5BT",
+      "brand": "edifier",
+      "aliases": [
+        "MR5",
+        "MR5BT",
+        "EDIFIER MR5"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        25
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00000a03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x0A03",
+        "serviceUuid": "48090a03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "0A03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.4",
+        "manualUrl": "https://www.edifier.com/cn/instruction/MR5BT.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250424/5b2f9b469548c83a4be0aefcaac2feb4.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250424/5b2f9b469548c83a4be0aefcaac2feb4.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {
+        "acousticRoomCalibration": true,
+        "calibrationType": "mr5"
+      }
+    },
+    {
+      "id": 560,
+      "productName": "N500",
+      "productModel": "N500",
+      "nameEn": "N500",
+      "nameZh": "N500",
+      "brand": "edifier",
+      "aliases": [
+        "EDIFIER N500"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        22
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00002503-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2503",
+        "serviceUuid": "48092503-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2503",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.3",
+        "manualUrl": "https://www.edifier.com/cn/instruction/N500.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251128/5403bffed0039b1fe4518bdc5849729a.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Standard",
+            "nameZh": "N500",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251128/5403bffed0039b1fe4518bdc5849729a.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 588,
+      "productName": "N500 典藏款",
+      "productModel": "N500 典藏款",
+      "nameEn": "N500 典藏款",
+      "nameZh": "N500 典藏款",
+      "brand": "edifier",
+      "aliases": [
+        "EDIFIER N500"
+      ],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        22
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00006e03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x6E03",
+        "serviceUuid": "48096e03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "6E03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/N500_Collection.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260509/5375987d0f84c27bcd963016d83c94ea.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Standard",
+            "nameZh": "N500 典藏款",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260509/5375987d0f84c27bcd963016d83c94ea.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 592,
+      "productName": "R1000TC II",
+      "productModel": "R1000TC II",
+      "nameEn": "R1000TC II",
+      "nameZh": "R1000TC II",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        16
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00006403-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x6403",
+        "serviceUuid": "48096403-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "6403",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.2",
+        "manualUrl": "https://www.edifier.com/cn/instruction/R1000TCII.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260703/c11a715d488d3f2ec4690c0457b766cf.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260703/c11a715d488d3f2ec4690c0457b766cf.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 204,
+      "productName": "R1200BT",
+      "productModel": "R1200BT",
+      "nameEn": "R1200BT",
+      "nameZh": "R1200BT",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        16
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00009800-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x9800",
+        "serviceUuid": "48099801-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "9801",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/r1200bt.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221027/9a121cfff167d1ded854b5cd81815e7f.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221027/9a121cfff167d1ded854b5cd81815e7f.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 248,
+      "productName": "R1700BT+",
+      "productModel": "R1700BT+",
+      "nameEn": "R1700BT+",
+      "nameZh": "R1700BT+",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        16
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "0000c400-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xC400",
+        "serviceUuid": "4809c401-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "C401",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/R1700BT_ADD.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/48fd726f792fcd9f701cff24b1f7e8d6.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/48fd726f792fcd9f701cff24b1f7e8d6.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 637,
+      "productName": "R1700BT+",
+      "productModel": "R1700BT+（26版）",
+      "nameEn": "R1700BT+",
+      "nameZh": "R1700BT+（26版）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        16
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "0000a103-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xA103",
+        "serviceUuid": "4809a103-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "A103",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.2",
+        "manualUrl": "https://www.edifier.com/cn/instruction/R1700BT+_26.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/48fd726f792fcd9f701cff24b1f7e8d6.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/48fd726f792fcd9f701cff24b1f7e8d6.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 548,
+      "productName": "R20",
+      "productModel": "R20",
+      "nameEn": "R20",
+      "nameZh": "R20",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        16
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00002d03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2D03",
+        "serviceUuid": "48092d03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2D03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/R20.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250915/c9820638055e6d5fe1407fecaf0ac20e.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250915/c9820638055e6d5fe1407fecaf0ac20e.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 558,
+      "productName": "S201MKII",
+      "productModel": "S201MKII",
+      "nameEn": "S201MKII",
+      "nameZh": "S201MKII",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        10
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00001c03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x1C03",
+        "serviceUuid": "48091c03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "1C03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.7",
+        "manualUrl": "https://www.edifier.com/cn/instruction/S201MKII.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251030/65b79ca53814d0a92c6bb122cb2b335d.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251030/65b79ca53814d0a92c6bb122cb2b335d.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 159,
+      "productName": "S3000MKII",
+      "productModel": "S3000MKII(国内版)",
+      "nameEn": "S3000MKII",
+      "nameZh": "S3000MKII(国内版)",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        10
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "Qualcomm",
+      "ble": {
+        "searchUuid": "00006c00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x6C00",
+        "serviceUuid": "48096c01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "6C01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 16,
+        "encryptionName": "xor_0xA5",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/S3000MK2.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220107172849S3000MKII.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220107172849S3000MKII.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 366,
+      "productName": "S880 MKII",
+      "productModel": "S880 MKII",
+      "nameEn": "S880 MKII",
+      "nameZh": "S880 MKII",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        10
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00008800-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8800",
+        "serviceUuid": "48098801-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8801",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/S880MKII.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240419/96cfbe2a4ace1d18d2237155901ae905.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240419/96cfbe2a4ace1d18d2237155901ae905.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 193,
+      "productName": "M25",
+      "productModel": "M25",
+      "nameEn": "M25",
+      "nameZh": "M25",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "00008e00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8E00",
+        "serviceUuid": "48098e01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8E01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M25.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220909/fb067ba38c20743caeef7a75e723f1d6.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220909/fb067ba38c20743caeef7a75e723f1d6.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 195,
+      "productName": "光冷能量音箱 NEW-X",
+      "productModel": "NEW-X",
+      "nameEn": "光冷能量音箱 NEW-X",
+      "nameZh": "NEW-X",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00009100-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x9100",
+        "serviceUuid": "48099101-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "9101",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.3.7",
+        "manualUrl": "https://www.edifier.com/cn/instruction/newx.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221012/ec9e987cf0fd523af26e0d6a70216b69.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221012/ec9e987cf0fd523af26e0d6a70216b69.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 212,
+      "productName": "M0",
+      "productModel": "M0",
+      "nameEn": "M0",
+      "nameZh": "M0",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "0000a000-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xA000",
+        "serviceUuid": "4809a001-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "A001",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M0.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221101/44bc4d318ad1075f84624e49655ab872.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221101/44bc4d318ad1075f84624e49655ab872.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 223,
+      "productName": "QD35",
+      "productModel": "QD35",
+      "nameEn": "QD35",
+      "nameZh": "QD35",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "0000a400-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xA400",
+        "serviceUuid": "4809a401-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "A401",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.3.0",
+        "manualUrl": "https://www.edifier.com/cn/instruction/QD35.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221206/0a41dc57d02bd8d731ee72dbd9a57186.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221206/0a41dc57d02bd8d731ee72dbd9a57186.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 228,
+      "productName": "MP85",
+      "productModel": "MP85",
+      "nameEn": "MP85",
+      "nameZh": "MP85",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "0000a900-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xA900",
+        "serviceUuid": "4809a901-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "A901",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/MP85.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221101/44bc4d318ad1075f84624e49655ab872.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20221101/44bc4d318ad1075f84624e49655ab872.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 249,
+      "productName": "深渊监听音箱 Halo 2.0",
+      "productModel": "深渊监听音箱 Halo 2.0",
+      "nameEn": "深渊监听音箱 Halo 2.0",
+      "nameZh": "深渊监听音箱 Halo 2.0",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "0000c300-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xC300",
+        "serviceUuid": "4809c301-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "C301",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.14.0",
+        "manualUrl": "https://www.edifier.com/cn/instruction/Halo20.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/5b73c9afeabed68e6094d9f8fcb8ac53.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230424/5b73c9afeabed68e6094d9f8fcb8ac53.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 277,
+      "productName": "ZX3",
+      "productModel": "ZX3",
+      "nameEn": "ZX3",
+      "nameZh": "ZX3",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "0000bf00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xBF00",
+        "serviceUuid": "4809bf01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "BF01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/ZX3.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230721/875b283b60bf7a1a2aa0893fbbba6f4d.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230721/875b283b60bf7a1a2aa0893fbbba6f4d.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 279,
+      "productName": "MG250",
+      "productModel": "MG250",
+      "nameEn": "MG250",
+      "nameZh": "MG250",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "00002a00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2A00",
+        "serviceUuid": "48092a01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2A01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": ""
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220909/fb067ba38c20743caeef7a75e723f1d6.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20220909/fb067ba38c20743caeef7a75e723f1d6.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 289,
+      "productName": "BS 8",
+      "productModel": "BS 8",
+      "nameEn": "BS 8",
+      "nameZh": "BS 8",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "00002f00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2F00",
+        "serviceUuid": "48092f01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2F01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/BS8.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230828/e81d23929c3087e3d40a440b5e3cb406.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230828/e81d23929c3087e3d40a440b5e3cb406.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 291,
+      "productName": "NEW-X PRO",
+      "productModel": "NEW-X PRO",
+      "nameEn": "NEW-X PRO",
+      "nameZh": "NEW-X PRO",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "0000ae00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xAE00",
+        "serviceUuid": "4809ae01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "AE01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.5.19",
+        "manualUrl": "https://www.edifier.com/cn/instruction/NEWXPro.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230904/a1001f608cba37c7736aed9555073cdd.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20230904/a1001f608cba37c7736aed9555073cdd.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 292,
+      "productName": "Evo Soul",
+      "productModel": "Evo Soul",
+      "nameEn": "Evo Soul",
+      "nameZh": "Evo Soul",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00003b00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3B00",
+        "serviceUuid": "48093b01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3B01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.18.16",
+        "manualUrl": "https://www.edifier.com/cn/instruction/EvoSoul.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231027/298b0444b3c5138670500df3bebe9859.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231027/298b0444b3c5138670500df3bebe9859.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 300,
+      "productName": "e25HD",
+      "productModel": "e25HD",
+      "nameEn": "e25HD",
+      "nameZh": "e25HD",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        20
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00005c00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x5C00",
+        "serviceUuid": "48095c01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "5C01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/e25HD_V23.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231016/51d3b260873496c76f86012139e9e5d3.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231016/51d3b260873496c76f86012139e9e5d3.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 307,
+      "productName": "e25HD",
+      "productModel": "e25HD(海外版)",
+      "nameEn": "e25HD",
+      "nameZh": "e25HD(海外版)",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        20
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00005e00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x5E00",
+        "serviceUuid": "48095e01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "5E01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://manual-os.edifier.com/en/instruction/25HD_V23_foreign.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231110/46c864a9d1c2590d60590bdcbc53a3ff.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231110/46c864a9d1c2590d60590bdcbc53a3ff.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 308,
+      "productName": "Evo Soul",
+      "productModel": "Evo Soul-亮度16级",
+      "nameEn": "Evo Soul",
+      "nameZh": "Evo Soul-亮度16级",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "BES",
+      "ble": {
+        "searchUuid": "00008400-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8400",
+        "serviceUuid": "48098401-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8401",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.14.16",
+        "manualUrl": "https://www.edifier.com/cn/instruction/EvoSoul.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231027/298b0444b3c5138670500df3bebe9859.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20231027/298b0444b3c5138670500df3bebe9859.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 322,
+      "productName": "Halo Soundbar",
+      "productModel": "Halo Soundbar（APP）",
+      "nameEn": "Halo Soundbar",
+      "nameZh": "Halo Soundbar（APP）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "00008200-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8200",
+        "serviceUuid": "48098201-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8201",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.4",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HaloSoundbar.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240110/e2840d652f60e89fb03c88dcb8c6ec47.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240110/e2840d652f60e89fb03c88dcb8c6ec47.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 323,
+      "productName": "B2SW",
+      "productModel": "B2SW",
+      "nameEn": "B2SW",
+      "nameZh": "B2SW",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        21
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "炬芯",
+      "ble": {
+        "searchUuid": "00002e00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2E00",
+        "serviceUuid": "48092e01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2E01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/B2SW.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240116/f8bcec4a0b070ef19949df107b37e22d.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240116/f8bcec4a0b070ef19949df107b37e22d.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 353,
+      "productName": "B2",
+      "productModel": "B2",
+      "nameEn": "B2",
+      "nameZh": "B2",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        21
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "炬芯",
+      "ble": {
+        "searchUuid": "0000d500-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xD500",
+        "serviceUuid": "4809d501-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "D501",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/B2.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240308/0164b71f85b715058c90ba022d17e75c.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240308/0164b71f85b715058c90ba022d17e75c.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 359,
+      "productName": "M30 Plus",
+      "productModel": "M30 Plus（APP）",
+      "nameEn": "M30 Plus",
+      "nameZh": "M30 Plus（APP）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "0000dc00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xDC00",
+        "serviceUuid": "4809dc01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "DC01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M30Plus.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240325/c969e619458256ec27b15322f4e92102.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240325/c969e619458256ec27b15322f4e92102.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 360,
+      "productName": "M30SW",
+      "productModel": "M30SW（APP）",
+      "nameEn": "M30SW",
+      "nameZh": "M30SW（APP）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "00004f00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x4F00",
+        "serviceUuid": "48094f01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "4F01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.3",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M30SW.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240325/5a6023d7f59ffdeae7edddee416fb267.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240325/5a6023d7f59ffdeae7edddee416fb267.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 370,
+      "productName": "M203",
+      "productModel": "M203",
+      "nameEn": "M203",
+      "nameZh": "M203",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "0000df00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xDF00",
+        "serviceUuid": "4809df01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "DF01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M203.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240428/b598d380a4c5cafa0d7a46ffe37a8e02.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240428/b598d380a4c5cafa0d7a46ffe37a8e02.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 371,
+      "productName": "M125",
+      "productModel": "M125",
+      "nameEn": "M125",
+      "nameZh": "M125",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "0000d800-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xD800",
+        "serviceUuid": "4809d801-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "D801",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M125.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240428/5d68f93484c7926b40b0942cb9485a49.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240428/5d68f93484c7926b40b0942cb9485a49.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 390,
+      "productName": "Evo Play",
+      "productModel": "Evo Play",
+      "nameEn": "Evo Play",
+      "nameZh": "Evo Play",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "0000da00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xDA00",
+        "serviceUuid": "4809da01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "DA01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/EVOPLAY.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240617/908b6c15bf18a27a4c5e6b4ab6775748.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240617/908b6c15bf18a27a4c5e6b4ab6775748.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 403,
+      "productName": "Halo Soundbar Max",
+      "productModel": "Halo Soundbar Max（APP）",
+      "nameEn": "Halo Soundbar Max",
+      "nameZh": "Halo Soundbar Max（APP）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "0000fb00-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xFB00",
+        "serviceUuid": "4809fb01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "FB01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.2.0",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HaloSoundbarMax.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240731/628fea187c17b00b782cfc1cdec900f9.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240731/628fea187c17b00b782cfc1cdec900f9.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 420,
+      "productName": "Halo 2.0 SE",
+      "productModel": "Halo 2.0 SE(APP)",
+      "nameEn": "Halo 2.0 SE",
+      "nameZh": "Halo 2.0 SE(APP)",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00000801-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x0801",
+        "serviceUuid": "48090801-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "0801",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.4",
+        "manualUrl": "https://www.edifier.com/cn/instruction/Halo20SE.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240919/d7f712034e257db641a95d48a1a1237a.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240919/d7f712034e257db641a95d48a1a1237a.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 423,
+      "productName": "Evo Nano",
+      "productModel": "Evo Nano",
+      "nameEn": "Evo Nano",
+      "nameZh": "Evo Nano",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00000901-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x0901",
+        "serviceUuid": "48090901-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "0901",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.6",
+        "manualUrl": "https://www.edifier.com/cn/instruction/EVONANO.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240919/5174898352f9c75de947b487ca5b4d73.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20240919/5174898352f9c75de947b487ca5b4d73.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 431,
+      "productName": "B1",
+      "productModel": "B1",
+      "nameEn": "B1",
+      "nameZh": "B1",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        21
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "00000201-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x0201",
+        "serviceUuid": "48090201-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "0201",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/B1.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241022/a21c796492412ac32447e9f101c7aeca.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241022/a21c796492412ac32447e9f101c7aeca.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 434,
+      "productName": "G2500 BAR",
+      "productModel": "G2500 BAR",
+      "nameEn": "G2500 BAR",
+      "nameZh": "G2500 BAR",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        23
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "杰理",
+      "ble": {
+        "searchUuid": "0000f800-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0xF800",
+        "serviceUuid": "4809f801-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "F801",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/G2500BAR.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241022/03bc5214665b7377cb8298949b19e235.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241022/03bc5214665b7377cb8298949b19e235.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 443,
+      "productName": "M285",
+      "productModel": "M285",
+      "nameEn": "M285",
+      "nameZh": "M285",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00001301-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x1301",
+        "serviceUuid": "48091301-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "1301",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.5",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M285.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241114/3386f9301019d74dcfe43693524abfd6.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20241114/3386f9301019d74dcfe43693524abfd6.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 459,
+      "productName": "M285绿魔黑",
+      "productModel": "M285绿魔黑",
+      "nameEn": "M285绿魔黑",
+      "nameZh": "M285绿魔黑",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00003301-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3301",
+        "serviceUuid": "48093301-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3301",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.5",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M285GreenBlack.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250103/1cbfc010029bb8416e7bd26420706b1d.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250103/1cbfc010029bb8416e7bd26420706b1d.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 471,
+      "productName": "Halo Nano",
+      "productModel": "Halo Nano",
+      "nameEn": "Halo Nano",
+      "nameZh": "Halo Nano",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00002301-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2301",
+        "serviceUuid": "48092301-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2301",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HALONANO.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250320/71d966077ee7df3ef63e0b00346fda3f.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250320/71d966077ee7df3ef63e0b00346fda3f.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 495,
+      "productName": "New Play",
+      "productModel": "New Play(APP)",
+      "nameEn": "New Play",
+      "nameZh": "New Play(APP)",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00003201-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3201",
+        "serviceUuid": "48093201-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3201",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.5",
+        "manualUrl": "https://www.edifier.com/cn/instruction/NewPlay.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250424/1c6406f7672cf436296c9ea96093b340.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250424/1c6406f7672cf436296c9ea96093b340.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 500,
+      "productName": "K300",
+      "productModel": "K300",
+      "nameEn": "K300",
+      "nameZh": "K300",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        26
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "JL",
+      "ble": {
+        "searchUuid": "00003701-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3701",
+        "serviceUuid": "48093701-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3701",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.14.11",
+        "manualUrl": "https://www.edifier.com/cn/instruction/K300.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/63d924f9a049194fcdb7749b268f8d5f.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/63d924f9a049194fcdb7749b268f8d5f.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 501,
+      "productName": "Halo PixelBar",
+      "productModel": "Halo PixelBar",
+      "nameEn": "Halo PixelBar",
+      "nameZh": "Halo PixelBar",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00003b01-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3B01",
+        "serviceUuid": "48093b01-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3B01",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.3.9",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HALOPIXELBAR.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/cdc3bd8af227475e298806e7b1d5ad3b.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/cdc3bd8af227475e298806e7b1d5ad3b.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 533,
+      "productName": "G1200",
+      "productModel": "G1200",
+      "nameEn": "G1200",
+      "nameZh": "G1200",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        23
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00001903-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x1903",
+        "serviceUuid": "48091903-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "1903",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/G1200.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250620/35c4146697b73038c935d37b4fd779a1.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250620/35c4146697b73038c935d37b4fd779a1.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 550,
+      "productName": "M130",
+      "productModel": "M130",
+      "nameEn": "M130",
+      "nameZh": "M130",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        17
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00002003-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x2003",
+        "serviceUuid": "48092003-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "2003",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/M130.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250912/1bc5a282b18356d9620e17ba7735d2e0.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250912/1bc5a282b18356d9620e17ba7735d2e0.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 570,
+      "productName": "花再 深渊音箱",
+      "productModel": "花再 深渊音箱",
+      "nameEn": "花再 深渊音箱",
+      "nameZh": "花再 深渊音箱",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00003703-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x3703",
+        "serviceUuid": "48093703-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "3703",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.1",
+        "manualUrl": "https://www.edifier.com/cn/instruction/DiveSpeaker.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251225/f5962e4ec2448b4cb75edbb961dc8866.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20251225/f5962e4ec2448b4cb75edbb961dc8866.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 574,
+      "productName": "CyberX 聚能音箱",
+      "productModel": "CyberX 聚能音箱",
+      "nameEn": "CyberX 聚能音箱",
+      "nameZh": "CyberX 聚能音箱",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        23
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00004b03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x4B03",
+        "serviceUuid": "48094b03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "4B03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HECATE_CyberX.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260113/c86f0c4b16962fcef4f9f39fddb59c06.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260113/c86f0c4b16962fcef4f9f39fddb59c06.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 577,
+      "productName": "HECATE 光冷小方",
+      "productModel": "HECATE 光冷小方",
+      "nameEn": "HECATE 光冷小方",
+      "nameZh": "HECATE 光冷小方",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        23
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00004c03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x4C03",
+        "serviceUuid": "48094c03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "4C03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HECATE_GLXF.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260204/bbd358531d271e17834bfecf910c654f.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260204/bbd358531d271e17834bfecf910c654f.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 584,
+      "productName": "花再 Melo Bar",
+      "productModel": "花再 Melo Bar",
+      "nameEn": "花再 Melo Bar",
+      "nameZh": "花再 Melo Bar",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00005603-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x5603",
+        "serviceUuid": "48095603-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "5603",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "9.9.9",
+        "manualUrl": "https://www.edifier.com/cn/instruction/Melo_Bar.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260326/ba5c6933d5bb9b2eb9de04a107ae1afa.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260326/ba5c6933d5bb9b2eb9de04a107ae1afa.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 599,
+      "productName": "Halo PixelBar",
+      "productModel": "Halo PixelBar（适配器版本）",
+      "nameEn": "Halo PixelBar",
+      "nameZh": "Halo PixelBar（适配器版本）",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        13
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00008603-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8603",
+        "serviceUuid": "48098603-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8603",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/HaloPixelbar26.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/cdc3bd8af227475e298806e7b1d5ad3b.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20250528/cdc3bd8af227475e298806e7b1d5ad3b.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 615,
+      "productName": "K200",
+      "productModel": "K200",
+      "nameEn": "K200",
+      "nameZh": "K200",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        26
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00006103-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x6103",
+        "serviceUuid": "48096103-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "6103",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.1.2",
+        "manualUrl": "https://www.edifier.com/cn/instruction/K200.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260810/f495e9e138141ea2352fe11c57e7f34a.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260810/f495e9e138141ea2352fe11c57e7f34a.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 625,
+      "productName": "K300",
+      "productModel": "K300-26版",
+      "nameEn": "K300",
+      "nameZh": "K300-26版",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        26
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00008e03-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8E03",
+        "serviceUuid": "48098e03-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8E03",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": true,
+        "lastKnownVersion": "1.0.4",
+        "manualUrl": "https://www.edifier.com/cn/instruction/K300_26.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20261010/K300-26版产品图_1791626252.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20261010/K300-26版产品图_1791626252.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    },
+    {
+      "id": 632,
+      "productName": "G2000 BAR",
+      "productModel": "G2000 BAR",
+      "nameEn": "G2000 BAR",
+      "nameZh": "G2000 BAR",
+      "brand": "edifier",
+      "aliases": [],
+      "liveHardwareVerified": false,
+      "seriesIds": [
+        23
+      ],
+      "seriesNamesZh": [],
+      "seriesNamesEn": [],
+      "chipScheme": "",
+      "ble": {
+        "searchUuid": "00008503-0000-1000-8000-00805f9b34fb",
+        "searchUuid16": "0x8503",
+        "serviceUuid": "48098503-1a48-11e9-ab14-d663bd873d93",
+        "serviceShortId": "8503",
+        "notifyReadUuid": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "writeUuid": "48090002-1a48-11e9-ab14-d663bd873d93",
+        "sppUuid": "",
+        "manufacturerCompanyId": "0x07E0",
+        "protocolVersion": 2,
+        "encryptionMethod": 0,
+        "encryptionName": "none",
+        "isNotify": true,
+        "isTws": false
+      },
+      "firmware": {
+        "otaSupported": false,
+        "lastKnownVersion": "",
+        "manualUrl": "https://www.edifier.com/cn/instruction/G2000BAR.html"
+      },
+      "media": {
+        "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260920/HECATE_G2000_BAR_产品图_1789868459.png",
+        "imageHttpStatus": 206,
+        "imageVerifiedHttp200": true,
+        "imageContentType": "image/png",
+        "hasDistinctColorImages": false,
+        "otherImages": [],
+        "colorVariants": [
+          {
+            "id": "default",
+            "nameEn": "Default",
+            "nameZh": "标准版",
+            "swatchHex": "#2C2C2E",
+            "imageUrl": "https://edifier-provider-oss.edifier.com/product_images/20260920/HECATE_G2000_BAR_产品图_1789868459.png"
+          }
+        ]
+      },
+      "supportedInputSources": null,
+      "eqPresets": null,
+      "customEq": null,
+      "capabilities": {}
+    }
+  ]
+}

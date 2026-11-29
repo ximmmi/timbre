@@ -1,0 +1,56 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+*.swo
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+flutter_*.log
+
+# IDE & Editor
+*.iml
+*.ipr
+*.iws
+.idea/
+#.vscode/
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+/dist/
+windows/flutter/ephemeral/
+macos/Flutter/ephemeral/
+macos/Pods/
+**/xcuserdata/
+
+# Symbolication & Obfuscation
+app.*.symbols
+app.*.map.json
+
+# Local secrets & binary artifacts
+.env
+.env.*
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12
+*.pem

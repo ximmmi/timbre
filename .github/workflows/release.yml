@@ -1,0 +1,221 @@
+name: Release Timbre
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    name: Build Windows Installer (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: dart analyze
+
+      - name: Run unit and widget tests
+        run: flutter test
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Build Inno Setup installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $isccCandidates = @(
+            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+            'C:\Program Files\Inno Setup 6\ISCC.exe'
+          )
+          $isccPath = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $isccPath) {
+            $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+            if ($cmd) { $isccPath = $cmd.Source }
+          }
+          if (-not $isccPath) {
+            Write-Host "ISCC.exe not found; installing Inno Setup via Chocolatey..."
+            choco install innosetup -y --no-progress
+            $isccPath = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+            if (-not $isccPath) {
+              $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+              if ($cmd) { $isccPath = $cmd.Source }
+            }
+          }
+          if (-not $isccPath -or -not (Test-Path $isccPath)) {
+            throw "Unable to locate Inno Setup compiler (ISCC.exe)."
+          }
+          Write-Host "Using Inno Setup compiler: $isccPath"
+
+          $versionTag = "${{ github.ref_name }}"
+          if ($versionTag -match '^v(.+)$') {
+            $appVersion = $Matches[1]
+          } else {
+            $versionTag = "dev-${{ github.run_number }}"
+            $appVersion = "0.0.0-dev.${{ github.run_number }}"
+          }
+
+          if ($appVersion -match '^(\d+\.\d+\.\d+)') {
+            $versionInfo = "$($Matches[1]).0"
+          } else {
+            $versionInfo = "1.0.0.0"
+          }
+
+          New-Item -ItemType Directory -Force -Path "dist" | Out-Null
+          $buildDir = (Resolve-Path "build/windows/x64/runner/Release").Path
+          $distDir = (Resolve-Path "dist").Path
+          $baseName = "timbre-$versionTag-windows-x64-setup"
+
+          $isccArgs = @(
+            "/DMyAppVersion=$appVersion",
+            "/DMyVersionInfo=$versionInfo",
+            "/DBuildDir=$buildDir",
+            "/DOutputDir=$distDir",
+            "/DOutputBaseFilename=$baseName"
+          )
+
+          $isccDir = Split-Path -Parent $isccPath
+          $zhIsl = Join-Path $isccDir "Languages\ChineseSimplified.isl"
+          if (Test-Path $zhIsl) {
+            Write-Host "Detected ChineseSimplified.isl; enabling Simplified Chinese installer language."
+            $isccArgs += "/DHasChineseIsl"
+          } else {
+            Write-Host "ChineseSimplified.isl not present; building with default English language."
+          }
+
+          $isccArgs += "windows\packaging\timbre.iss"
+          & $isccPath @isccArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC exited with code $LASTEXITCODE"
+          }
+
+          $exeName = "$baseName.exe"
+          $exePath = Join-Path $distDir $exeName
+          if (-not (Test-Path $exePath)) {
+            throw "Expected installer not found at $exePath"
+          }
+
+          $hash = (Get-FileHash -Path $exePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $exeName" | Out-File -FilePath "$exePath.sha256" -Encoding ascii -NoNewline
+          Get-Item $exePath, "$exePath.sha256" | Select-Object Name, Length
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: timbre-windows-x64
+          path: |
+            dist/timbre-*-windows-x64-setup.exe
+            dist/timbre-*-windows-x64-setup.exe.sha256
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS Disk Image (DMG)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build macOS release
+        run: flutter build macos --release
+
+      - name: Package macOS DMG disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ github.ref_name }}"
+          if [[ "$VERSION" != v* ]]; then
+            VERSION="dev-${{ github.run_number }}"
+          fi
+
+          APP_PATH="build/macos/Build/Products/Release/Timbre.app"
+          test -d "$APP_PATH"
+
+          STAGE_DIR="dist/dmg_stage"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
+          ditto "$APP_PATH" "$STAGE_DIR/Timbre.app"
+          ln -s /Applications "$STAGE_DIR/Applications"
+
+          DMG_NAME="timbre-${VERSION}-macos.dmg"
+          DMG_PATH="dist/${DMG_NAME}"
+          rm -f "$DMG_PATH"
+
+          for attempt in 1 2 3; do
+            if hdiutil create -volname "Timbre" -srcfolder "$STAGE_DIR" -ov -format UDZO "$DMG_PATH"; then
+              break
+            fi
+            if [[ "$attempt" -eq 3 ]]; then
+              echo "hdiutil create failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep 3
+          done
+
+          test -f "$DMG_PATH"
+          (cd dist && shasum -a 256 "${DMG_NAME}" > "${DMG_NAME}.sha256")
+          rm -rf "$STAGE_DIR"
+          ls -lh "$DMG_PATH" "${DMG_PATH}.sha256"
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: timbre-macos
+          path: |
+            dist/timbre-*-macos.dmg
+            dist/timbre-*-macos.dmg.sha256
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify artifacts
+        run: ls -lh release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*.exe
+            release-assets/*.dmg
+            release-assets/*.sha256
